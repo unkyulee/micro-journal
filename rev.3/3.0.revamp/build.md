@@ -83,33 +83,33 @@ Use the table below. The "Signal" column comes from the PCB schematic, and the G
 
 | PCB hole | Signal       | Pico GPIO |
 | -------- | ------------ | --------- |
-| 6        | row 1        | GP2       |
-| 7        | row 2        | GP3       |
-| 8        | row 3        | GP4       |
-| 9        | row 4        | GP5       |
-| 10       | col 1        | GP6       |
-| 11       | col 2        | GP7       |
-| 12       | col 3        | GP8       |
-| 13       | col 4        | GP9       |
-| 14       | col 5        | GP10      |
-| 15       | col 6        | GP11      |
-| 16       | col 7        | GP12      |
-| 17       | col 8        | GP13      |
-| 18       | col 9        | GP14      |
-| 19       | col 10       | GP15      |
-| 20       | col 11       | GP16      |
-| 21       | col 12       | GP17      |
-| 22       | row 5        | GP18      |
-| 23       | left knob 1  | GP19      |
-| 24       | left knob 2  | GP20      |
-| 25       | right knob 1 | GP21      |
-| 26       | right knob 2 | GP22      |
-| 27       | GND          | GND       |
+| 6        | GND          | GND       |
+| 7        | right knob 2 | GP22      |
+| 8        | right knob 1 | GP21      |
+| 9        | left knob 2  | GP20      |
+| 10       | left knob 1  | GP19      |
+| 11       | row 5        | GP18      |
+| 12       | col 12       | GP17      |
+| 13       | col 11       | GP16      |
+| 14       | col 10       | GP15      |
+| 15       | col 9        | GP14      |
+| 16       | col 8        | GP13      |
+| 17       | col 7        | GP12      |
+| 18       | col 6        | GP11      |
+| 19       | col 5        | GP10      |
+| 20       | col 4        | GP9       |
+| 21       | col 3        | GP8       |
+| 22       | col 2        | GP7       |
+| 23       | col 1        | GP6       |
+| 24       | row 4        | GP5       |
+| 25       | row 3        | GP4       |
+| 26       | row 2        | GP3       |
+| 27       | row 1        | GP2       |
 
 Notes on the table:
 
-* Hole 6 is the first of the 22 holes, as numbered in the picture above. The connector on the schematic is numbered 1 to 22, so hole number = connector pin + 5.
-* If an encoder turns in the wrong direction, swap its two wires (holes 23 and 24, or holes 25 and 26), or swap the direction in Vial.
+* Holes are numbered as in the picture above. The connector on the schematic is numbered 1 to 22 in the opposite direction, so connector pin 1 (row 1) is hole 27 and connector pin 22 (GND) is hole 6: hole number = 28 - connector pin.
+* If an encoder turns in the wrong direction, swap its two wires (holes 9 and 10, or holes 7 and 8), or swap the direction in Vial.
 
 ### Wiring the EC11 rotary encoders
 
@@ -134,7 +134,7 @@ Tips:
 * The push button works the same way whichever of its two legs goes to hole 4 or hole 5 (hole 31 or hole 32 for the left encoder).
 * In the picture, the second push button leg is also labeled GND. On this PCB it is **not** ground. It goes to the keyboard matrix like the other push button leg.
 * Use a different color wire for the GND leg, so it is easy to identify.
-* The rotation signals reach the Pico through holes 23 and 24 (left knob) and holes 25 and 26 (right knob).
+* The rotation signals reach the Pico through holes 9 and 10 (left knob) and holes 7 and 8 (right knob).
 * If a knob turns in the wrong direction, swap its Out A and Out B wires (holes 3 and 1 for the right knob, or holes 30 and 28 for the left knob).
 
 
